@@ -1,0 +1,124 @@
+﻿@model _2380600276_NguyenThanhDanh.Models.SinhVien
+
+@{
+    ViewData["Title"] = "Hiệu Chỉnh Sinh Viên";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h4 class="mb-0 text-uppercase text-center">
+                        <i class="fas fa-user-edit me-2"></i>Hiệu chỉnh thông tin sinh viên
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Edit" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <input type="hidden" asp-for="MaSV" />
+
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label asp-for="HoTen" class="form-label fw-bold">Họ Và Tên</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <input asp-for="HoTen" class="form-control" />
+                                </div>
+                                <span asp-validation-for="HoTen" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="GioiTinh" class="form-label fw-bold">Giới Tính</label>
+                                <div class="d-flex mt-2">
+                                    <div class="form-check me-3">
+                                        <input class="form-check-input" type="radio" asp-for="GioiTinh" value="Nam" id="gtNam">
+                                        <label class="form-check-label" for="gtNam">Nam</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" asp-for="GioiTinh" value="Nữ" id="gtNu">
+                                        <label class="form-check-label" for="gtNu">Nữ</label>
+                                    </div>
+                                </div>
+                                <span asp-validation-for="GioiTinh" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="NgaySinh" class="form-label fw-bold">Ngày Sinh</label>
+                                <input asp-for="NgaySinh" class="form-control" type="date" />
+                                <span asp-validation-for="NgaySinh" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 p-3 bg-light rounded border">
+                            <label class="form-label fw-bold d-block">Hình ảnh đại diện</label>
+
+                            <input asp-for="Hinh" class="form-control mb-2 text-muted small" readonly />
+
+                            <div class="row align-items-center">
+                                <div class="col-sm-4 text-center">
+                                    @if (!string.IsNullOrEmpty(Model.Hinh))
+                                    {
+                                        <img id="imagePreview" src="@Model.Hinh" style="width:130px;" class="img-thumbnail shadow-sm mb-2" />
+                                    }
+                                    else
+                                    {
+                                        <img id="imagePreview" src="~/Content/images/no-image.png" style="width:130px;" class="img-thumbnail shadow-sm mb-2" />
+                                    }
+                                    <p class="small text-muted">Ảnh hiện tại</p>
+                                </div>
+                                <div class="col-sm-8">
+                                    <label class="small text-primary fw-bold">Thay đổi ảnh mới:</label>
+                                    <input type="file" name="Hinh" id="imageUpload" class="form-control" accept="image/*" />
+                                    <ul class="small text-muted mt-2">
+                                        <li>Định dạng: .jpg, .png, .gif</li>
+                                        <li>Kích thước tối đa: 2MB</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="MaNganh" class="form-label fw-bold">Ngành Học</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-graduation-cap"></i></span>
+                                <select asp-for="MaNganh" class="form-select" asp-items="ViewBag.MaNganh"></select>
+                            </div>
+                            <span asp-validation-for="MaNganh" class="text-danger small"></span>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-chevron-left me-1"></i> Trở về
+                            </a>
+                            <button type="submit" class="btn btn-success px-5 shadow-sm">
+                                <i class="fas fa-save me-1"></i> Cập nhật dữ liệu
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Preview ảnh ngay lập tức khi chọn file mới
+        document.getElementById('imageUpload').onchange = function (evt) {
+            const [file] = this.files;
+            if (file) {
+                document.getElementById('imagePreview').src = URL.createObjectURL(file);
+            }
+        }
+    </script>
+}

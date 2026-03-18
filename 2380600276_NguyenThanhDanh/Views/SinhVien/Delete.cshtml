@@ -1,0 +1,62 @@
+﻿@model SinhVien
+
+@{
+    ViewData["Title"] = "Xóa thông tin sinh viên";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-danger text-white py-3">
+                    <h4 class="mb-0 text-uppercase text-center">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa thông tin
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="alert alert-warning border-start border-warning border-4">
+                        <strong>Cảnh báo!</strong> Bạn có chắc chắn muốn xóa sinh viên này không? Hành động này không thể hoàn tác.
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-4 text-center mb-3">
+                            <img src="@Model.Hinh" class="img-thumbnail shadow-sm w-100" style="max-width: 200px;" alt="Student Photo" />
+                            <div class="mt-2 fw-bold text-primary">@Model.MaSV</div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-4 text-muted">Họ và Tên:</dt>
+                                <dd class="col-sm-8 fw-bold">@Model.HoTen</dd>
+
+                                <dt class="col-sm-4 text-muted">Giới tính:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge @(Model.GioiTinh == "Nam" ? "bg-info" : "bg-danger")">@Model.GioiTinh</span>
+                                </dd>
+
+                                <dt class="col-sm-4 text-muted">Ngày sinh:</dt>
+                                <dd class="col-sm-8">@Model.NgaySinh?.ToString("dd/MM/yyyy")</dd>
+
+                                <dt class="col-sm-4 text-muted">Ngành học:</dt>
+                                <dd class="col-sm-8 text-uppercase">@Model.MaNganh</dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <form asp-action="Delete" method="post" class="d-flex justify-content-between align-items-center">
+                        <input type="hidden" asp-for="MaSV" />
+                        <a asp-action="Index" class="btn btn-light text-secondary">
+                            <i class="fas fa-undo me-1"></i> Quay lại danh sách
+                        </a>
+                        <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                            <i class="fas fa-trash-alt me-1"></i> Xác nhận Xóa
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
